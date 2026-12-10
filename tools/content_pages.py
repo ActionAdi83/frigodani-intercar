@@ -385,7 +385,7 @@ LEGAL = [
 <ul>
 <li><strong>Titular:</strong> Daniel Bota</li>
 <li><strong>NIE:</strong> X5056866V</li>
-<li><strong>Domicilio:</strong> C/ Estanys de Colomer, 08186 Lliçà d'Amunt (Barcelona)</li>
+<li><strong>Domicilio:</strong> C/ Estanys de Colomer, 29A, 08186 Lliçà d'Amunt (Barcelona)</li>
 <li><strong>Teléfono:</strong> {phone}</li>
 <li><strong>Email:</strong> {email}</li>
 <li><strong>Actividad:</strong> instalación, reparación y mantenimiento de climatización (Frigo Dani) y servicio de grúa y transporte de vehículos y maquinaria (Inter-Car).</li>
