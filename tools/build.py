@@ -138,7 +138,7 @@ from content_pages import UI, SERVICES, LOCAL, LOCAL_PATH, LEGAL
 SVC = {s["id"]: s for s in SERVICES}
 LOC = {l["id"]: l for l in LOCAL}
 LOCAL_LANGS = ["es", "ca"]
-ADDRESS = {"street": "C/ Estanys de Colomer, 29A", "zip": "08186", "city": "Lliçà d'Amunt", "region": "Barcelona"}
+ADDRESS = {"street": "C/ Estanys de Colomer", "zip": "08186", "city": "Lliçà d'Amunt", "region": "Barcelona"}
 
 # service ids shown on the home page cards/list -> link to their page
 HOME_CARD_LINK = {"snow": "ac-install", "wrench": "ac-repair", "shield": "ac-maint", "hook": "tow", "lift": "lifts"}

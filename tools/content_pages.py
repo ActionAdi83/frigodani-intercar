@@ -385,7 +385,7 @@ LEGAL = [
 <ul>
 <li><strong>Titular:</strong> Daniel Bota</li>
 <li><strong>NIE:</strong> X5056866V</li>
-<li><strong>Domicilio:</strong> C/ Estanys de Colomer, 29A, 08186 Lliçà d'Amunt (Barcelona)</li>
+<li><strong>Domicilio:</strong> C/ Estanys de Colomer, 08186 Lliçà d'Amunt (Barcelona)</li>
 <li><strong>Teléfono:</strong> {phone}</li>
 <li><strong>Email:</strong> {email}</li>
 <li><strong>Actividad:</strong> instalación, reparación y mantenimiento de climatización (Frigo Dani) y servicio de grúa y transporte de vehículos y maquinaria (Inter-Car).</li>
@@ -403,7 +403,7 @@ LEGAL = [
 """),
     dict(id="privacidad", path="privacidad/", title="Política de privacidad y cookies", body="""
 <h2>Responsable del tratamiento</h2>
-<p>Daniel Bota, NIE X5056866V, C/ Estanys de Colomer, 29A, 08186 Lliçà d'Amunt (Barcelona). Email: {email}. Teléfono: {phone}.</p>
+<p>Daniel Bota, NIE X5056866V, 08186 Lliçà d'Amunt (Barcelona). Email: {email}. Teléfono: {phone}.</p>
 <h2>Qué datos tratamos y para qué</h2>
 <p>Este sitio web no tiene formularios que envíen datos a nuestros servidores. Si nos contactas por teléfono, WhatsApp o email, trataremos los datos que nos facilites (nombre, teléfono, dirección del servicio y descripción) únicamente para atender tu solicitud, preparar el presupuesto y prestar el servicio.</p>
 <p>El formulario «Pide tu presupuesto» solo prepara un mensaje que se abre en WhatsApp; el envío lo haces tú desde tu propia cuenta. A esa comunicación se aplica también la política de privacidad de WhatsApp.</p>
