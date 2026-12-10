@@ -27,6 +27,7 @@ _I = {
     "lift": '<path d="M4 3h16v3H4zM4 3V1.5M20 3V1.5M7 6l10 5M17 6 7 11M7 11l10 5M17 11 7 16M3 16h18v3H3z"/><circle cx="7" cy="21.5" r="1"/><circle cx="17" cy="21.5" r="1"/>',
     "alert": '<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/>',
     "briefcase": '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/>',
+    "star": '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
     "truck": '<path d="M1 4h13v12H1zM14 8h4l4 4v4h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
     "pin": '<path d="M12 22s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/>',
     "phone": '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9z"/>',
@@ -179,6 +180,12 @@ def loc_path(lid, lang):
     return LOCAL_PATH[lang] + lid + "/"
 
 
+REVIEWS = {"frigodani": "https://g.page/r/CWwp1kuhuTMKEBM/review", "intercar": "https://g.page/r/CfWWbYjogXwpEBM/review"}
+REV_UI = {"es": ("¿Ya has trabajado con nosotros? Déjanos tu reseña en Google", "Reseñas en Google"),
+          "ca": ("Ja has treballat amb nosaltres? Deixa'ns la teva ressenya a Google", "Ressenyes a Google"),
+          "en": ("Already worked with us? Leave us a Google review", "Google reviews")}
+
+
 def business_graph(url):
     def biz(id_, type_, name, desc, img):
         return {"@type": type_, "@id": SITE_URL + "#" + id_, "name": name, "description": desc, "image": SITE_URL + "assets/img/" + img,
@@ -186,7 +193,8 @@ def business_graph(url):
                 "address": {"@type": "PostalAddress", "streetAddress": ADDRESS["street"], "postalCode": ADDRESS["zip"],
                             "addressLocality": ADDRESS["city"], "addressRegion": ADDRESS["region"], "addressCountry": "ES"},
                 "areaServed": [{"@type": "City", "name": n} for n in TOWNS[:14]],
-                "founder": {"@type": "Person", "name": "Daniel Bota"}}
+                "founder": {"@type": "Person", "name": "Daniel Bota"},
+                "sameAs": [REVIEWS[id_].rsplit("/review", 1)[0]]}
     return [biz("frigodani", "HVACBusiness", "Frigo Dani", T["es"]["h_frigo_lead"], "aire-acondicionado-cassette-tienda-barcelona.webp"),
             biz("intercar", "AutomotiveBusiness", "Inter-Car", T["es"]["h_ic_lead"], "grua-suv.webp")]
 
@@ -289,6 +297,9 @@ def contact_section(lang, path):
             <a class="channel" href="{wa}" target="_blank" rel="noopener"><i style="background:var(--wa);color:#04330f">{ic('wa')}</i><div><small>{t['c_wa']}</small><b>{t['c_wa_v']}</b></div></a>
             <a class="channel" href="mailto:{EMAIL}"><i style="background:var(--amber);color:#2b1a00">{ic('mail')}</i><div><small>{t['c_mail']}</small><b>{EMAIL}</b></div></a>
           </div>
+          <div class="reviews"><p>{ic('star')}{REV_UI[lang][0]}</p>
+            <div><a class="rev rev--ice" href="{REVIEWS['frigodani']}" target="_blank" rel="noopener">{ic('snow')}Frigo Dani</a><a class="rev rev--amber" href="{REVIEWS['intercar']}" target="_blank" rel="noopener">{ic('truck')}Inter-Car</a></div>
+          </div>
         </div>
         <form class="form" id="quote" data-hello="{t['wa_hello']}" data-lname="{t['wa_lname']}" data-lsvc="{t['wa_lsvc']}" data-lwhere="{t['wa_lwhere']}">
           <h3>{t['form_title']}</h3>
@@ -338,7 +349,8 @@ def footer(lang, path):
       {zones_col}
       <div><h4>{t['ft_contact']}</h4><ul>
         <li><a href="tel:+{PHONE_INTL}">{PHONE_HUMAN}</a></li><li><a href="{wa}" target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
+        <li><a href="mailto:{EMAIL}">{EMAIL}</a></li>
+        <li>{REV_UI[lang][1]}: <a href="{REVIEWS['frigodani']}" target="_blank" rel="noopener">Frigo Dani</a> · <a href="{REVIEWS['intercar']}" target="_blank" rel="noopener">Inter-Car</a></li></ul></div>
       <div><h4>{t['ft_lang']}</h4><ul>{langs}</ul></div>
     </div>
     <div class="footer__bottom"><span>© <span data-year>2026</span> Frigo Dani &amp; Inter-Car · Daniel Bota</span>

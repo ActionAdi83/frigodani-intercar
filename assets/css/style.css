@@ -552,3 +552,14 @@ img.avatar { object-fit: cover; padding: 2px; background: linear-gradient(135deg
   .duo__card { padding: 28px; }
   .footer__grid--5 { grid-template-columns: 1fr; }
 }
+
+/* Google reviews */
+.reviews { margin-top: 22px; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.08); }
+.reviews p { display: flex; gap: 10px; align-items: center; margin: 0 0 12px; font-weight: 600; font-size: .95rem; }
+.reviews p svg { color: #ffc940; fill: #ffc940; width: 20px; height: 20px; flex: none; }
+.reviews > div { display: flex; flex-wrap: wrap; gap: 10px; }
+.rev { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: .92rem; text-decoration: none; transition: transform .3s; }
+.rev:hover { transform: translateY(-2px); }
+.rev svg { width: 18px; height: 18px; }
+.rev--ice { background: var(--ice); color: #04263a; }
+.rev--amber { background: var(--amber); color: #2b1a00; }
