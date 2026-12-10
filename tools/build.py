@@ -6,7 +6,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from i18n import T
 
-SITE_URL = "https://actionadi83.github.io/frigodani-intercar/"
+SITE_URL = "https://danielbota.es/"
 PHONE_INTL = "34643168694"
 PHONE_HUMAN = "+34 643 16 86 94"
 EMAIL = "dorina.bota87@yahoo.com"
