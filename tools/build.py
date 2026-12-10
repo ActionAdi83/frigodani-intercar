@@ -342,7 +342,7 @@ def footer(lang, path):
       <div><h4>{t['ft_lang']}</h4><ul>{langs}</ul></div>
     </div>
     <div class="footer__bottom"><span>© <span data-year>2026</span> Frigo Dani &amp; Inter-Car · Daniel Bota</span>
-      <span><a href="{p}aviso-legal/">{UI['es']['legal']}</a> · <a href="{p}privacidad/">{UI['es']['privacy']}</a></span></div>
+      <span><a href="{p}aviso-legal/">{UI['es']['legal']}</a> · <a href="{p}privacidad/">{UI['es']['privacy']}</a> · Web: <a href="https://adriandragota.com/web/es/">Adrian Dragota</a></span></div>
   </div>
 </footer>
 """
